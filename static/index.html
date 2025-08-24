@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Environmental Art</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden; /* Hide scrollbars */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* Full viewport height */
+            background-color: #1a1a1a; /* Dark background */
+            color: #e0e0e0; /* Light text */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #4CAF50; /* A pleasant green */
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        canvas {
+            display: block;
+            margin: 20px 0;
+            border: 2px solid #3a3a3a;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2); /* Subtle glow */
+            border-radius: 8px;
+        }
+        .controls {
+            display: flex;
+            flex-direction: row; /* Align horizontally */
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background-color: #2a2a2a;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .controls label {
+            font-size: 1.1em;
+            color: #a0a0a0;
+        }
+        .controls input[type="text"] {
+            padding: 10px 15px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #333;
+            color: #e0e0e0;
+            font-size: 1em;
+            width: 250px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .controls input[type="text"]:focus {
+            border-color: #4CAF50;
+        }
+        .controls button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+        .controls button:hover {
+            background-color: #5cb85c;
+            transform: translateY(-2px);
+        }
+        .controls button:active {
+            transform: translateY(0);
+        }
+        .data-display {
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px solid #3a3a3a;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            text-align: left;
+            min-width: 350px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .data-display p {
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+        .data-display strong {
+            color: #76FF03; /* Brighter green for labels */
+        }
+        p.error {
+            color: #FF5252; /* Red for errors */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI-Powered Environmental Art</h1>
+    <div class="controls">
+        <label for="locationInput">Location (e.g., City, State, Country):</label>
+        <input type="text" id="locationInput" placeholder="Flossmoor, IL, USA" value="Flossmoor, IL, USA">
+        <button onclick="fetchNewData()">Update Art</button>
+    </div>
+    <div class="data-display" id="dataDisplay">
+        <p>Initializing...</p>
+    </div>
+    <script src="/static/sketch.js"></script>
+</body>
+</html>
